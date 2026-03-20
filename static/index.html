@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Validador de CPF (Estrutural)</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="header-row">
+        <div>
+          <h1>Validador de CPF (Estrutural)</h1>
+          <p class="subtitle">
+            <span>Validação 100% local (sem consulta externa).</span>
+            <span> Confere apenas a estrutura matemática do CPF.</span><br>
+          </p>
+        </div>
+        <button id="themeToggle" class="icon-btn" type="button" title="Alternar tema">🌙</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="single">Validação Individual</button>
+      <button class="tab" data-tab="batch">Validação em Lote</button>
+    </nav>
+
+    <section id="tab-single" class="panel active">
+      <h2>Validação Individual</h2>
+
+      <div class="form">
+        <label for="cpfInput">CPF</label>
+        <input id="cpfInput" placeholder="000.000.000-00" autocomplete="off" />
+        <div class="actions">
+          <button id="btnConsultar">Validar</button>
+          <button id="btnLimpar" class="secondary">Limpar</button>
+        </div>
+      </div>
+
+      <div id="singleStatus" class="status hidden"></div>
+    </section>
+
+    <section id="tab-batch" class="panel">
+      <h2>Validação em Lote</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Opção A: Upload CSV</h3>
+          <p class="hint">Aceita CSV com coluna <code>CPF</code> ou primeira coluna.</p>
+
+          <input id="batchFile" type="file" accept=".csv,text/csv" />
+
+          <div class="actions">
+            <button id="btnBatchProcess">Processar (ver na tela)</button>
+            <button id="btnBatchDownloadCsv" class="primary">Processar e Baixar CSV</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Opção B: Colar lista</h3>
+          <p class="hint">Um CPF por linha (ou separado por vírgula/ponto e vírgula).</p>
+
+          <textarea id="batchText" rows="10" placeholder="000.111.222-33&#10;111.222.333-44"></textarea>
+
+          <div class="actions">
+            <button id="btnBatchProcessText">Processar (ver na tela)</button>
+            <button id="btnBatchDownloadCsvText" class="primary">Processar e Baixar CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="batchStatus" class="status hidden"></div>
+
+      <div class="table-wrap">
+        <table id="batchTable">
+          <thead>
+            <tr>
+              <th>CPF</th>
+              <th>Válido?</th>
+              <th>Mensagem</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>
+        Este app valida apenas a estrutura do CPF (dígitos verificadores). Não consulta existência em bases externas.
+      </small>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
